@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    color: #cdd6f4;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    padding: 20px 0 16px;
+    border-bottom: 1px solid #313244;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 20px;
+    color: #cdd6f4;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 12px;
+    color: #6c7086;
+}
+
+/* Секции */
+.block {
+    background: #181825;
+    border: 1px solid #313244;
+    margin-bottom: 16px;
+    padding: 16px;
+}
+
+.block h2 {
+    font-size: 13px;
+    color: #89b4fa;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Выбор функции */
+.fn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+}
+
+.fn-card {
+    border: 1px solid #313244;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: #1e1e2e;
+}
+
+.fn-card:hover {
+    border-color: #89b4fa;
+}
+
+.fn-card.selected {
+    border-color: #89b4fa;
+    background: #1e2a3a;
+}
+
+.fn-card .fn-label {
+    font-size: 10px;
+    color: #6c7086;
+    margin-bottom: 4px;
+}
+
+.fn-card .fn-formula {
+    font-size: 13px;
+    color: #cdd6f4;
+}
+
+/* Поля ввода */
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    color: #6c7086;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.field input {
+    width: 100%;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    padding: 8px 10px;
+    color: #cdd6f4;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #89b4fa;
+}
+
+.field input.error {
+    border-color: #f38ba8;
+}
+
+.field .hint {
+    font-size: 10px;
+    color: #6c7086;
+    margin-top: 4px;
+}
+
+.field .hint.err-msg {
+    color: #f38ba8;
+}
+
+/* Методы */
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px;
+}
+
+.method-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #313244;
+    cursor: pointer;
+    background: #1e1e2e;
+    user-select: none;
+    font-size: 12px;
+    color: #6c7086;
+}
+
+.method-toggle.active {
+    border-color: #89b4fa;
+    color: #cdd6f4;
+}
+
+.method-toggle .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid #6c7086;
+    flex-shrink: 0;
+}
+
+.method-toggle.active .dot {
+    background: #89b4fa;
+    border-color: #89b4fa;
+}
+
+/* Кнопка */
+button#btnRun {
+    width: 100%;
+    padding: 12px;
+    background: #1e2a3a;
+    border: 1px solid #89b4fa;
+    color: #89b4fa;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+}
+
+button#btnRun:hover {
+    background: #243344;
+}
+
+button#btnRun:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Результаты */
+#results {
+    display: none;
+}
+
+.exact-bar {
+    padding: 12px 16px;
+    background: #1e2a1e;
+    border: 1px solid #313244;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.exact-bar span {
+    color: #89b4fa;
+    font-weight: bold;
+}
+
+/* Карточка метода */
+.result-card {
+    background: #181825;
+    border: 1px solid #313244;
+    margin-bottom: 12px;
+}
+
+.rc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #1e1e2e;
+    border-bottom: 1px solid #313244;
+    font-size: 13px;
+}
+
+.rc-body {
+    padding: 14px;
+}
+
+/* Статистика метода */
+.rc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.stat-box {
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    padding: 8px 10px;
+}
+
+.stat-box .stat-label {
+    font-size: 10px;
+    color: #6c7086;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.stat-box .stat-value {
+    font-size: 15px;
+    font-weight: bold;
+    color: #89b4fa;
+}
+
+/* Таблица итераций */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+table th {
+    text-align: right;
+    padding: 6px 10px;
+    font-size: 10px;
+    color: #6c7086;
+    text-transform: uppercase;
+    border-bottom: 1px solid #313244;
+    background: #1e1e2e;
+}
+
+table th:first-child { text-align: left; }
+
+table td {
+    text-align: right;
+    padding: 5px 10px;
+    border-bottom: 1px solid #252535;
+    color: #6c7086;
+}
+
+table td:first-child {
+    text-align: left;
+    color: #89b4fa;
+}
+
+table tr:last-child td {
+    color: #cdd6f4;
+    border-bottom: none;
+}
+
+/* Итоговая таблица */
+.cmp-table th, .cmp-table td {
+    padding: 8px 12px;
+}
+
+.cmp-table td:first-child { color: #cdd6f4; }
+
+.good { color: #a6e3a1; }
+.medium { color: #f9e2af; }
+.bad { color: #f38ba8; }
+
+/* Предупреждение о расходимости */
+.warn-box {
+    padding: 12px 16px;
+    border: 1px solid #f9e2af;
+    color: #f9e2af;
+    font-size: 13px;
+}
+
+.nc-info {
+    font-size: 11px;
+    color: #6c7086;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.scroll-x { overflow-x: auto; }
+
+@media (max-width: 600px) {
+    .input-row { grid-template-columns: 1fr; }
+    .rc-stats { grid-template-columns: 1fr 1fr; }
+}
